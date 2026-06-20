@@ -89,8 +89,25 @@ function renderFrame(index) {
     // Clear canvas
     ctx.clearRect(0, 0, canvasWidth, canvasHeight);
     
-    // Aspect Ratio Calculations (Contain method)
-    const ratio = Math.min(canvasWidth / img.width, canvasHeight / img.height);
+    // Aspect Ratio Calculations (Custom zoom for portrait screens to make the product prominent)
+    let ratio;
+    const isPortrait = canvasWidth < canvasHeight;
+    
+    if (isPortrait) {
+        // Scale the image based on height (75% of screen height)
+        // to make the product bottle stand out on mobile without being cut off
+        const targetHeight = canvasHeight * 0.75;
+        ratio = targetHeight / img.height;
+        
+        // If the scaled width is smaller than the canvas width, fallback to cover
+        if (img.width * ratio < canvasWidth) {
+            ratio = canvasWidth / img.width;
+        }
+    } else {
+        // Desktop view - standard contain method
+        ratio = Math.min(canvasWidth / img.width, canvasHeight / img.height);
+    }
+    
     const newWidth = img.width * ratio;
     const newHeight = img.height * ratio;
     
