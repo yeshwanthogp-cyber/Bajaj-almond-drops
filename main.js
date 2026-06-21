@@ -190,17 +190,31 @@ function resizeCanvas() {
     renderFrame(currentFrameIndex);
 }
 
+// Mobile navigation drawer toggle functionality
+const mobileToggle = document.getElementById('mobile-toggle');
+const mobileMenu = document.getElementById('mobile-menu');
 
+if (mobileToggle && mobileMenu) {
+    mobileToggle.addEventListener('click', () => {
+        mobileToggle.classList.toggle('active');
+        mobileMenu.classList.toggle('active');
+        document.body.classList.toggle('loading'); // Blocks background scrolling
+    });
 
-
+    // Close menu when clicking links
+    const mobileLinks = mobileMenu.querySelectorAll('.mobile-nav-link, .btn-shop-mobile');
+    mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            mobileToggle.classList.remove('active');
+            mobileMenu.classList.remove('active');
+            document.body.classList.remove('loading');
+        });
+    });
+}
 
 // Event Listeners
 window.addEventListener('scroll', handleScroll);
 window.addEventListener('resize', resizeCanvas);
-
-
-
-
 
 // Start preloading frames on window load
 window.addEventListener('DOMContentLoaded', preloadImages);
